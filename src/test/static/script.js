@@ -4,7 +4,7 @@ const API = "http://localhost:8080/produtos";
 document.getElementById("formProduto").addEventListener("submit", async (e) => {
   e.preventDefault();
 
-  const formData = new FormData(e.target); // Envia como multipart
+  const formData = new FormData(e.target);
 
   await fetch(API, {
     method: "POST",
@@ -25,14 +25,23 @@ async function listarProdutos() {
 
   produtos.forEach(p => {
     const li = document.createElement("li");
+    li.classList.add("produto-item");
 
     // Exibir imagem (se existir)
     let imgTag = "";
     if (p.imagem) {
-      imgTag = `<img src="data:image/jpeg;base64,${p.imagem}" width="350" />`;
+      imgTag = `<img src="data:image/jpeg;base64,${p.imagem}" alt="Imagem do produto" />`;
     }
 
-    li.innerHTML = `${imgTag} ${p.nome} - R$ ${p.preco} - Qtd: ${p.quantidade}`;
+    li.innerHTML = `
+      ${imgTag}
+      <div class="produto-info">
+        <p><strong>${p.nome}</strong></p>
+        <p>Preço: R$ ${p.preco}</p>
+        <p>Quantidade: ${p.quantidade}</p>
+      </div>
+    `;
+
     lista.appendChild(li);
   });
 }
