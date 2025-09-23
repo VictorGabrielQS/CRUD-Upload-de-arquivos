@@ -17,7 +17,7 @@ public class ProdutoService {
 
 
     // Criar Produto
-    public Produto criarProduto(@RequestBody Produto produto){
+    public Produto criarProduto(Produto produto){
         return produtoRepository.save(produto);
     }
 
@@ -29,7 +29,7 @@ public class ProdutoService {
 
 
     // Retornar Produto por Id
-    public Optional<Produto> retornarProdutoPorId(@PathVariable Integer id){
+    public Optional<Produto> retornarProdutoPorId(Integer id){
         return produtoRepository.findById(id);
     }
 

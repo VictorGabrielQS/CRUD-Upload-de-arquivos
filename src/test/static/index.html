@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload de Produtos</title>
+</head>
+<body>
+<h1>Cadastro de Produtos</h1>
+<form id="formProduto" enctype="multipart/form-data">
+    <input type="text" name="nome" placeholder="Nome" required><br>
+    <input type="number" name="preco" placeholder="Preço"><br>
+    <input type="number" name="quantidade" placeholder="Quantidade"><br>
+    <input type="file" name="imagem" accept="image/*"><br>
+    <button type="submit">Salvar</button>
+</form>
+
+<h2>Lista de Produtos</h2>
+<ul id="listaProdutos"></ul>
+
+<script src="script.js"></script>
+</body>
+</html>
